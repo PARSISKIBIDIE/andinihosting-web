@@ -55,6 +55,89 @@ nav ul { display: flex; gap: 20px; list-style: none; }
 
 .nav-item:hover { transform: translateY(-3px) scale(1.05); }
 
+/* --- Hamburger Menu --- */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: #6a1b9a;
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(10px, 10px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        backdrop-filter: blur(10px);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        z-index: 100;
+    }
+
+    nav.active {
+        max-height: 400px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+        list-style: none;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    .nav-item {
+        display: block;
+        width: 100%;
+        padding: 12px 20px;
+        text-align: center;
+        border-radius: 20px;
+    }
+}
+
 /* --- Hero Section (DIRETAK KAN) --- */
 .hero {
     min-height: 80vh; /* Dikurangi dari 100vh agar tidak terlalu jauh */

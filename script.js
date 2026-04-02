@@ -1,4 +1,35 @@
 // ==========================================
+// 0. HAMBURGER MENU RESPONSIF
+// ==========================================
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+
+if (hamburger && navMenu) {
+    // Toggle menu saat hamburger diklik
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+
+    // Tutup menu saat nav item diklik
+    const navLinks = navMenu.querySelectorAll('a, button');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        });
+    });
+
+    // Tutup menu saat user mengklik di luar nav
+    document.addEventListener('click', (e) => {
+        if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }
+    });
+}
+
+// ==========================================
 // 1. LOGIKA KUCING KURSOR (🐾)
 // ==========================================
 const cat = document.getElementById('cursorCat');
